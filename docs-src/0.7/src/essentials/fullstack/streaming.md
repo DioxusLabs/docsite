@@ -27,13 +27,13 @@ DemoFrame {
                 max_height: "100%",
                 max_width: "50%",
                 aria_label: "Hackernews with streaming enabled",
-                src: asset!("/assets/static/streaming-enabled-hackernews"),
+                src: dioxus_docs_assets::ASSET_STATIC_STREAMING_ENABLED_HACKERNEWS,
             }
             img {
                 max_height: "100%",
                 max_width: "50%",
                 aria_label: "Hackernews with streaming disabled",
-                src: asset!("/assets/static/streaming-disabled-hackernews"),
+                src: dioxus_docs_assets::ASSET_STATIC_STREAMING_DISABLED_HACKERNEWS,
             }
         }
     }

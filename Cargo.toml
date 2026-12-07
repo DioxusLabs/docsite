@@ -3,6 +3,7 @@ resolver = "2"
 members = [
     # Docs
     "packages/docsite",
+    "packages/docs-assets",
     "packages/docs-03",
     "packages/docs-04",
     "packages/docs-05",
@@ -36,6 +37,7 @@ members = [
 exclude = ["packages/playground/server/template"]
 
 [workspace.dependencies]
+dioxus-docs-assets = { path = "packages/docs-assets" }
 dioxus-docs-03 = { path = "packages/docs-03" }
 dioxus-docs-04 = { path = "packages/docs-04" }
 dioxus-docs-05 = { path = "packages/docs-05" }

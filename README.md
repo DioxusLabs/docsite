@@ -30,6 +30,7 @@ docs-src/           Markdown source files for all documentation
 
 packages/
   docsite/          Main Dioxus app (components, routing, assets, styles)
+  docs-assets/      Shared documentation assets across docs versions and blog
   docs-07/          Generated Rust code from 0.7 markdown
   docs-blog/        Generated Rust code from blog markdown
   search/           Search functionality

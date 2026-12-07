@@ -8,10 +8,12 @@ pub use dioxus_docs_04 as router_04;
 pub use dioxus_docs_05 as router_05;
 pub use dioxus_docs_06 as router_06;
 pub use dioxus_docs_07 as router_07;
+pub use dioxus_docs_08 as router_08;
 pub use dioxus_docs_blog as router_blog;
 pub use dioxus_docs_examples::*;
 
 pub enum CurrentDocsVersion {
+    V08(router_08::BookRoute),
     V07(router_07::BookRoute),
     V06(router_06::BookRoute),
     V05(router_05::BookRoute),
@@ -22,6 +24,7 @@ pub enum CurrentDocsVersion {
 impl CurrentDocsVersion {
     pub fn full_version(&self) -> &'static str {
         match self {
+            CurrentDocsVersion::V08(_) => router_08::BookRoute::full_version(),
             CurrentDocsVersion::V07(_) => router_07::BookRoute::full_version(),
             CurrentDocsVersion::V06(_) => router_06::BookRoute::full_version(),
             CurrentDocsVersion::V05(_) => router_05::BookRoute::full_version(),
@@ -34,6 +37,7 @@ impl CurrentDocsVersion {
 pub fn use_try_current_docs_version() -> Option<CurrentDocsVersion> {
     let route = use_route();
     match route {
+        Route::Docs08 { child } => Some(CurrentDocsVersion::V08(child)),
         Route::Docs07 { child } => Some(CurrentDocsVersion::V07(child)),
         Route::Docs06 { child } => Some(CurrentDocsVersion::V06(child)),
         Route::Docs05 { child } => Some(CurrentDocsVersion::V05(child)),
@@ -315,6 +319,46 @@ impl AnyBookRoute for router_07::BookRoute {
     }
     fn full_version() -> &'static str {
         "0.7.0"
+    }
+    fn index() -> Self {
+        Self::Index {
+            section: Default::default(),
+        }
+    }
+}
+
+impl AnyBookRoute for router_08::BookRoute {
+    fn sections(&self) -> &[use_mdbook::mdbook_shared::Section] {
+        self.sections()
+    }
+
+    fn page(&self) -> &use_mdbook::mdbook_shared::Page<Self> {
+        self.page()
+    }
+
+    fn global_route(&self) -> crate::Route {
+        crate::Route::Docs08 { child: *self }
+    }
+
+    fn page_id(&self) -> use_mdbook::mdbook_shared::PageId {
+        self.page_id()
+    }
+    fn book() -> &'static MdBook<Self> {
+        &*router_08::LAZY_BOOK
+    }
+
+    fn use_current() -> Option<Self> {
+        let route = use_route();
+        match route {
+            Route::Docs08 { child } => Some(child),
+            _ => None,
+        }
+    }
+    fn short_version() -> &'static str {
+        "0.8"
+    }
+    fn full_version() -> &'static str {
+        "0.8.0"
     }
     fn index() -> Self {
         Self::Index {

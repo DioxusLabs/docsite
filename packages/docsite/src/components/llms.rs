@@ -98,6 +98,11 @@ pub fn generate_llms_txt() {
                     let content = crate::docs::router_07::BookRoute::page_markdown(id);
                     write_content_to_llm_txt(route, content)?;
                 }
+                Route::Docs08 { child } => {
+                    let id = child.page_id();
+                    let content = crate::docs::router_08::BookRoute::page_markdown(id);
+                    write_content_to_llm_txt(route, content)?;
+                }
                 _ => {}
             }
 

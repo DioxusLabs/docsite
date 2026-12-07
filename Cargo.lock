@@ -1817,6 +1817,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "dioxus-docs-08"
+version = "0.0.0"
+dependencies = [
+ "dioxus",
+ "dioxus-code",
+ "dioxus-docs-examples",
+ "mdbook-gen",
+ "mdbook-shared",
+ "serde",
+ "use-mdbook",
+]
+
+[[package]]
 name = "dioxus-docs-blog"
 version = "0.0.0"
 dependencies = [
@@ -2451,6 +2464,7 @@ dependencies = [
  "dioxus-docs-05",
  "dioxus-docs-06",
  "dioxus-docs-07",
+ "dioxus-docs-08",
  "dioxus-docs-blog",
  "dioxus-docs-examples",
  "dioxus-search",

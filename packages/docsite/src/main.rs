@@ -209,6 +209,9 @@ pub enum Route {
         #[layout(Learn)]
             #[nest("/learn")]
                 #[redirect("/", || Route::Docs07 { child: crate::docs::router_07::BookRoute::Index { section: Default::default() } })]
+                #[child("/0.8")]
+                Docs08 { child: crate::docs::router_08::BookRoute },
+
                 #[child("/0.7")]
                 Docs07 { child: crate::docs::router_07::BookRoute },
 
@@ -252,7 +255,8 @@ impl Route {
     fn is_docs(&self) -> bool {
         matches!(
             self,
-            Route::Docs07 { .. }
+            Route::Docs08 { .. }
+                | Route::Docs07 { .. }
                 | Route::Docs06 { .. }
                 | Route::Docs05 { .. }
                 | Route::Docs04 { .. }

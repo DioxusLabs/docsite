@@ -190,6 +190,7 @@ fn SearchModal() -> Element {
         // Only show search results from the version of the docs the user is currently on (or the latest if they
         // are not on a doc page)
         let docs_index_version = match &current_route {
+            Route::Docs08 { .. } => "0_8",
             Route::Docs07 { .. } => "0_7",
             Route::Docs06 { .. } => "0_6",
             Route::Docs05 { .. } => "0_5",
@@ -318,11 +319,13 @@ fn SearchResults(results: Signal<Results>, search_text: Signal<String>) -> Eleme
             Route::Docs04 { .. } => matches!(cur_route, Route::Docs04 { .. }),
             Route::Docs05 { .. } => matches!(cur_route, Route::Docs05 { .. }),
             Route::Docs06 { .. } => matches!(cur_route, Route::Docs06 { .. }),
+            Route::Docs08 { .. } => matches!(cur_route, Route::Docs08 { .. }),
             _ => {
                 !matches!(cur_route, Route::Docs03 { .. })
                     && !matches!(cur_route, Route::Docs04 { .. })
                     && !matches!(cur_route, Route::Docs05 { .. })
                     && !matches!(cur_route, Route::Docs06 { .. })
+                    && !matches!(cur_route, Route::Docs08 { .. })
             }
         })
         .collect::<Vec<_>>();

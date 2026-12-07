@@ -16,6 +16,7 @@ dioxus-docs-04 = { workspace = true }
 dioxus-docs-05 = { workspace = true }
 dioxus-docs-06 = { workspace = true }
 dioxus-docs-07 = { workspace = true }
+dioxus-docs-08 = { workspace = true }
 dioxus-docs-blog = { workspace = true }
 dioxus-docs-examples = { workspace = true }
 

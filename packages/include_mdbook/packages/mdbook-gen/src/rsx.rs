@@ -64,10 +64,11 @@ pub(crate) struct ParsedMarkdown {
     pub(crate) resolved_markdown: String,
 }
 
-pub fn parse_markdown(
+pub fn parse_markdown_with_asset_crate(
     book_path: PathBuf,
     path: PathBuf,
     markdown: &str,
+    asset_crate: Option<&str>,
 ) -> syn::Result<ParsedMarkdown> {
     let mut options = Options::empty();
     options.insert(
@@ -109,6 +110,7 @@ pub fn parse_markdown(
         iter,
         book_path,
         path,
+        asset_crate: asset_crate.map(str::to_string),
         phantom: std::marker::PhantomData,
     };
     rsx_parser.parse()?;
@@ -139,6 +141,7 @@ struct RsxMarkdownParser<'a, I: Iterator<Item = Event<'a>>> {
     book_path: PathBuf,
     path: PathBuf,
     sections: Vec<Section>,
+    asset_crate: Option<String>,
     phantom: std::marker::PhantomData<&'a ()>,
 }
 
@@ -554,8 +557,19 @@ impl<'a, I: Iterator<Item = Event<'a>>> RsxMarkdownParser<'a, I> {
                         || !(dest.starts_with("https://") || dest.starts_with("http://")));
 
                 let url = if should_asset_it {
-                    // todo(jon): recognize the url by parsing it and checking if it's external/internal - these might be unreliable heuristics
-                    if dest.ends_with(".png") || dest.ends_with(".jpg") || dest.ends_with(".jpeg") {
+                    if let Some(asset_crate) = &self.asset_crate {
+                        let crate_ident = Ident::new(asset_crate, Span::call_site());
+                        let asset_ident = Ident::new(
+                            &mdbook_shared::asset_path_to_ident(dest),
+                            Span::call_site(),
+                        );
+                        quote::quote! {
+                            #crate_ident::#asset_ident
+                        }
+                    } else if dest.ends_with(".png")
+                        || dest.ends_with(".jpg")
+                        || dest.ends_with(".jpeg")
+                    {
                         let res = quote::quote! {
                             asset!(#dest, ImageAssetOptions::new().with_webp())
                         };
@@ -914,6 +928,7 @@ Some assets:
         iter: parser.by_ref().peekable(),
         path: PathBuf::from("../../example-book/en/chapter_1.md"),
         book_path: PathBuf::from("../../example-book"),
+        asset_crate: None,
         phantom: std::marker::PhantomData,
     };
 
@@ -974,6 +989,7 @@ We can get a navigator with the `navigator` function which returns a `Navigator`
         iter: parser.by_ref().peekable(),
         path: PathBuf::from("../../example-book/en/chapter_1.md"),
         book_path: PathBuf::from("../../example-book"),
+        asset_crate: None,
         phantom: std::marker::PhantomData,
     };
 
@@ -1041,6 +1057,7 @@ fn parse_code_headers() {
         iter: parser.by_ref().peekable(),
         path: PathBuf::from("../../example-book/en/chapter_1.md"),
         book_path: PathBuf::from("../../example-book"),
+        asset_crate: None,
         phantom: std::marker::PhantomData,
     };
 

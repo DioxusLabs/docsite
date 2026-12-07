@@ -20,7 +20,8 @@ mod transform_book;
 pub fn make_docs_from_ws(version: &str) {
     let mdbook_dir = PathBuf::from("../../docs-src").join(version);
     let out_dir = std::env::current_dir().unwrap().join("src");
-    let mut out = generate_router_build_script(mdbook_dir);
+    let mut out =
+        generate_router_build_script_with_asset_crate(mdbook_dir, Some("dioxus_docs_assets"));
     out.push_str("use dioxus_docs_examples::*;\n");
     out.push_str("use dioxus::prelude::*;\n");
     let filename = format!("docsgen.rs");
@@ -29,7 +30,19 @@ pub fn make_docs_from_ws(version: &str) {
 
 /// Generate the contents of the mdbook from a router
 pub fn generate_router_build_script(mdbook_dir: PathBuf) -> String {
-    let file_src = generate_router_as_file(mdbook_dir.clone(), MdBook::new(mdbook_dir).unwrap());
+    generate_router_build_script_with_asset_crate(mdbook_dir, None)
+}
+
+/// Generate the contents of the mdbook from a router, optionally referencing assets from a shared crate
+pub fn generate_router_build_script_with_asset_crate(
+    mdbook_dir: PathBuf,
+    asset_crate: Option<&str>,
+) -> String {
+    let file_src = generate_router_as_file_with_asset_crate(
+        mdbook_dir.clone(),
+        MdBook::new(mdbook_dir).unwrap(),
+        asset_crate,
+    );
     prettyplease::unparse(&file_src)
 }
 
@@ -58,7 +71,15 @@ pub fn generate_router_as_file(
     mdbook_dir: PathBuf,
     book: mdbook_shared::MdBook<PathBuf>,
 ) -> syn::File {
-    let router = generate_router(mdbook_dir, book);
+    generate_router_as_file_with_asset_crate(mdbook_dir, book, None)
+}
+
+pub fn generate_router_as_file_with_asset_crate(
+    mdbook_dir: PathBuf,
+    book: mdbook_shared::MdBook<PathBuf>,
+    asset_crate: Option<&str>,
+) -> syn::File {
+    let router = generate_router_with_asset_crate(mdbook_dir, book, asset_crate);
 
     syn::parse_quote! {
         #router
@@ -66,6 +87,14 @@ pub fn generate_router_as_file(
 }
 
 pub fn generate_router(mdbook_dir: PathBuf, book: mdbook_shared::MdBook<PathBuf>) -> TokenStream2 {
+    generate_router_with_asset_crate(mdbook_dir, book, None)
+}
+
+pub fn generate_router_with_asset_crate(
+    mdbook_dir: PathBuf,
+    book: mdbook_shared::MdBook<PathBuf>,
+    asset_crate: Option<&str>,
+) -> TokenStream2 {
     let mdbook = write_book_with_routes(&book);
 
     let mut page_markdown_map = BTreeMap::new();
@@ -74,7 +103,12 @@ pub fn generate_router(mdbook_dir: PathBuf, book: mdbook_shared::MdBook<PathBuf>
         let name = path_to_route_variant(&page.url).unwrap();
 
         // Rsx doesn't work very well in macros because the path for all the routes generated point to the same characters. We manually expand rsx here to get around that issue.
-        match rsx::parse_markdown(mdbook_dir.clone(), page.url.clone(), &page.raw) {
+        match rsx::parse_markdown_with_asset_crate(
+            mdbook_dir.clone(),
+            page.url.clone(),
+            &page.raw,
+            asset_crate,
+        ) {
             Ok(parsed) => {
                 // insert the parsed markdown into the page_markdown map
                 page_markdown_map.insert(page.id.0, parsed.resolved_markdown);

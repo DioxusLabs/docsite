@@ -1757,6 +1757,7 @@ version = "0.0.0"
 dependencies = [
  "dioxus",
  "dioxus-code",
+ "dioxus-docs-assets",
  "dioxus-docs-examples",
  "mdbook-gen",
  "mdbook-shared",
@@ -1770,6 +1771,7 @@ version = "0.0.0"
 dependencies = [
  "dioxus",
  "dioxus-code",
+ "dioxus-docs-assets",
  "dioxus-docs-examples",
  "mdbook-gen",
  "mdbook-shared",
@@ -1783,6 +1785,7 @@ version = "0.0.0"
 dependencies = [
  "dioxus",
  "dioxus-code",
+ "dioxus-docs-assets",
  "dioxus-docs-examples",
  "mdbook-gen",
  "mdbook-shared",
@@ -1796,6 +1799,7 @@ version = "0.0.0"
 dependencies = [
  "dioxus",
  "dioxus-code",
+ "dioxus-docs-assets",
  "dioxus-docs-examples",
  "mdbook-gen",
  "mdbook-shared",
@@ -1809,6 +1813,7 @@ version = "0.0.0"
 dependencies = [
  "dioxus",
  "dioxus-code",
+ "dioxus-docs-assets",
  "dioxus-docs-examples",
  "mdbook-gen",
  "mdbook-shared",
@@ -1817,11 +1822,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "dioxus-docs-assets"
+version = "0.0.0"
+dependencies = [
+ "dioxus",
+ "mdbook-shared",
+]
+
+[[package]]
 name = "dioxus-docs-blog"
 version = "0.0.0"
 dependencies = [
  "dioxus",
  "dioxus-code",
+ "dioxus-docs-assets",
  "dioxus-docs-examples",
  "mdbook-gen",
  "mdbook-shared",

@@ -9,6 +9,7 @@ publish = false
 [dependencies]
 dioxus = { workspace = true, features = ["router"] }
 dioxus-code = { workspace = true }
+dioxus-docs-assets = { workspace = true }
 dioxus-docs-examples = { workspace = true }
 mdbook-shared = { workspace = true }
 use-mdbook = { workspace = true }

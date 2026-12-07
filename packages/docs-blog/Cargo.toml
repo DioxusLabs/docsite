@@ -11,6 +11,7 @@ dioxus = { workspace = true, features = ["router"] }
 dioxus-code = { workspace = true }
 mdbook-shared = { workspace = true }
 use-mdbook = { workspace = true }
+dioxus-docs-assets = { workspace = true }
 dioxus-docs-examples = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 

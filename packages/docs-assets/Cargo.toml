@@ -1,0 +1,12 @@
+[package]
+name = "dioxus-docs-assets"
+version = "0.0.0"
+authors = ["Jonathan Kelley <jkelleyrtp@gmail.com>"]
+edition = "2021"
+publish = false
+
+[dependencies]
+dioxus = { workspace = true }
+
+[build-dependencies]
+mdbook-shared = { workspace = true }

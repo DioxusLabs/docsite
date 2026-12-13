@@ -15,7 +15,7 @@ impl video {
         type: String
     };
     const autoplay: AttributeDefinition = AttributeDefinition {
-        name: "controls",
+        name: "autoplay",
         namespace: None,
         type: Boolean
     };
@@ -173,7 +173,7 @@ When using the webview renderer, you can overlay your Dioxus HTML content *on to
 
 ![wgpu-windows.mp4](/assets/06assets/wgpu-windows.mp4)
 
-For more information, see the [accompanying example](https://github.com/DioxusLabs/dioxus/blob/main/examples/wgpu_child_window.rs).
+For more information, see the [accompanying example](https://github.com/DioxusLabs/dioxus/blob/main/examples/08-apis/wgpu_child_window.rs).
 
 ## Using Dioxus in Tauri
 
@@ -183,7 +183,7 @@ Dioxus-Web is supported as a frontend option when creating a new Tauri app, so m
 
 ## Native Widgets
 
-The first-party Dioxus renderers currently only render HTML and CSS. This is either done via `HTMLDomElement` with `web-sys` or through a eval for the webview renderers. Sometimes, you want to render a platform-native widget. Internally, Dioxus uses this to open file dialogs, color pickers, and provide functionality where platform-consistency matters.
+The first-party Dioxus renderers currently only render HTML and CSS. This is either done via `HTMLDomElement` with `web-sys` or through an `eval` for the webview renderers. Sometimes, you want to render a platform-native widget. Internally, Dioxus uses this to open file dialogs, color pickers, and provide functionality where platform-consistency matters.
 
 ![File Upload Dialog](/assets/07/file-upload.png)
 

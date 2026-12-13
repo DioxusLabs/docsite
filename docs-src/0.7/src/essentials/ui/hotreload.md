@@ -151,7 +151,7 @@ dx serve --hotpatch
 This system, named **Subsecond**, can reload most changes to Rust code. However, there are a few limitations:
 
 - You may add new globals at runtime, but their destructors will never be called.
-- Globals are tracked across patches, but will renames are observed as introducing a new global.
+- Globals are tracked across patches, but renames are interpreted as introducing a new global.
 - Changes to static initializers will not be observed.
 
 Also, most importantly, Rust hot-patching currently only tracks the "tip" crate in your project. If you edit code in any of your dependencies - which might be *your* crate in a workspace - DX does *not* register that change. While RSX hot-reloading works across a workspace, Subsecond currently does not.

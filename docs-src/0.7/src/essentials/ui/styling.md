@@ -98,7 +98,7 @@ rsx! {
 }
 ```
 
-Your `assets/main.css` file might look like:
+Your `assets/main.css` file might look like this:
 
 ```css
 .my-component {
@@ -274,7 +274,7 @@ $border-radius: 8px;
 
 ## Tailwind
 
-[Tailwind CSS](https://tailwindcss.com/) is a popular utility-first CSS framework that works excellently with Dioxus. It allows you to style elements using pre-defined utility classes. This very documentation site uses Tailwind! We can simply use tailwind classes in Dioxus:
+[Tailwind CSS](https://tailwindcss.com/) is a popular utility-first CSS framework that works excellently with Dioxus. It allows you to style elements using pre-defined utility classes. In fact, this very documentation site uses Tailwind! We can simply use tailwind classes in Dioxus:
 
 ```rust
 rsx! {
@@ -476,3 +476,5 @@ rsx! {
     svg { dangerous_inner_html: r#"<path d="M256 352 128 160h256z" />"# }
 }
 ```
+
+For details on security concerns regarding this attribute, see [here](./attributes.md#the-html-escape-hatch).

@@ -74,7 +74,7 @@ The asset macro automatically attaches a hash to the name of the asset after it'
 println!("{}", asset!("/assets/static/ferrous_wave.png"))
 ```
 
-Asset hashes are an extremely powerful feature of the asset system. Hashes integrate with CDNs and can greatly speedup your application's load performance and save you money in infrastructure costs.
+Asset hashes are an extremely powerful feature of the asset system. Hashes integrate with CDNs and can vastly speed up your application's load performance and save you money in infrastructure costs.
 
 However, you occasionally might want to disable them. We can customize the asset processing options with the `AssetOptions` builder:
 
@@ -84,7 +84,7 @@ let ferrous = asset!("/assets/static/ferrous_wave.png", AssetOptions::builder().
 
 ## Linker-based Asset Bundling
 
-Unlike Rust's `include_bytes!` macro, the `asset!` macro _does not_ copy the contents of the asset into your final application binary. Instead, it adds the asset path and options into the final binary's metadata. When you run `dx serve` or `dx build`, we automatically read that metadata and process the asset.
+Unlike Rust's `include_bytes!` macro, the `asset!` macro _does not_ copy the contents of the asset into your final application binary. Instead, it adds the asset path and options into the final binary's metadata. When you run `dx serve` or `dx build`, that metadata is read and the asset gets processed.
 
 ![Asset Bundling](/assets/07/asset-pipeline-full.png)
 

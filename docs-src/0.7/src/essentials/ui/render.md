@@ -11,7 +11,7 @@ In Dioxus, the term "rendering" refers to the process that Dioxus uses to call y
 
 ![Component Loop](/assets/07/render-calls.png)
 
-Because Dioxus uses a "virtual" tree, the elements in your RSX tree are not actual handles to "real" nodes in the renderer. For example, the Dioxus `Element` type is not a full [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) object. When Dioxus receives your initial Element, it converts your virtual elements into real elements and draw calls using a platform-specific renderer.
+Because Dioxus uses a "virtual" tree, the elements in your RSX tree are not actual handles to "real" nodes in the renderer. For example, the Dioxus `Element` type is not a full [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) object. When Dioxus receives your initial `Element`, it uses a platform-specific renderer to convert your virtual elements into real elements and generate draw calls.
 
 ## Components Rerender
 
@@ -21,7 +21,7 @@ Components will be rerun when the state they depend on changes. After the initia
 
 Dioxus considers state to have been changed in two situations:
 
-- The component's properties change, as determined its `PartialEq` implementation
+- The component's properties change, as determined by [its `PartialEq` implementation](./components.md#partialeq)
 - Internal [state](../basics/index.md) the component depends on changes (e.g. `signal.write()`) and an "update" is scheduled
 
 ```rust, no_run
@@ -34,7 +34,7 @@ DemoFrame {
 }
 ```
 
-After a component runs again, Dioxus will compare the old `Element` and the new `Element` to look for changes. The Dioxus runtime will identify the least amount of draw calls required to change the old UI to match your desired UI. This comparison process is called "diffing". Dioxus optimizes diffing by only comparing dynamic parts of the RSX, so static elements are not checked for changes (see this [blog post](https://dioxuslabs.com/blog/templates-diffing) for details). This entire loop - Render, Display, Listen, Mutate - is called "reconciliation" and Dioxus has one of the most performant implementations of any UI framework.
+After a component runs again, Dioxus will compare the old `Element` and the new `Element` to look for changes. The Dioxus runtime will determine the minimum amount of draw calls required to change the old UI to match your desired UI. This comparison process is called "diffing". Dioxus optimizes diffing by only comparing dynamic parts of the RSX, so static elements are not checked for changes (see this [blog post](https://dioxuslabs.com/blog/templates-diffing) for details). This entire loop - Render, Display, Listen, Mutate - is called "reconciliation" and Dioxus has one of the most performant implementations of any UI framework.
 
 ## Components are Functions of State
 

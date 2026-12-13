@@ -1,6 +1,6 @@
 # Dioxus Tutorial
 
-In this tutorial, we'll be building a small app called: *HotDog* - basically Tinder, but for dogs! This app will serve as a great way to learn about building UIs, adding state, and deploying.
+In this tutorial, we'll build a small app called *HotDog*—basically Tinder for dogs! This app will be a great way to learn about building UIs, adding state, and deploying.
 
 By the end of this tutorial, you will launch your very own web, desktop, and mobile apps and a backend deployed to [Fly.io](http://fly.io).
 

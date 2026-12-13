@@ -6,7 +6,7 @@ In this chapter, we'll be adding a Navbar, a welcome screen, and a "favorites" p
 
 ## Organizing our Project
 
-Before we get too far with adding new pages to our app, let's organize our codebase a bit better. For larger projects you might want to break your app into different smaller crates. For HotDog, we'll keep it simple.
+Before we get too far with adding new pages to our app, let's organize our codebase a bit better. For larger projects, you might want to break your app into several smaller crates. For HotDog, we'll keep it simple.
 
 > The `dx new` Jumpstart and Workspace templates provide great scaffolding for new apps!
 
@@ -136,7 +136,7 @@ Router  {
 }
 ```
 
-Visually, this should be straight-forward to understand. Note that the Router and Outlet share the same `Route` generic type.
+Visually, this should be straightforward to understand. Note that the Router and Outlet share the same `Route` generic type.
 
 ![RouterLayout](/assets/06_docs/routeroutlet.png)
 

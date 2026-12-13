@@ -6,16 +6,16 @@ Let's get your app bundled for multiple platforms and then ready to deploy.
 
 ## Testing on iOS
 
-To test iOS, your development environment needs to be setup to build iOS apps. This involves a few steps:
+To test iOS, your development environment needs to be set up to build iOS apps. This involves a few steps:
 
 - Make sure you are developing on a device running macOS
-- Install XCode
+- Install Xcode
 - [Download a recent iOS SDK and Emulator pack](https://developer.apple.com/ios/)
 - Install the iOS Rust toolchains (`aarch64-apple-ios aarch64-apple-ios-sim`)
 
 This is a multi-step process and requires creating an Apple Developer account. You shouldn't need to pay any fees until you want to sign your app. Signing your app is required for deploying to the Apple App Store and testing on your iOS device.
 
-Simply run run `dx serve --ios` and your app should load in the iOS Simulator.
+Simply run `dx serve --ios` and your app should load in the iOS Simulator.
 
 ![DogApp](/assets/06_docs/dog-app-ios.mp4)
 

@@ -28,7 +28,7 @@ If you selected _yes_ to the "use fullstack?" prompt when creating your app, you
 
 > 📣 Unfortunately, `dx` doesn't know how to hot-reload this change, so we'll need to restart the dev server.
 
-Now instead of running `dx serve`, you need to run with a manual platform with `dx serve --web`. Give your app a moment to build again and make sure that the "fullstack" feature is enabled in the dashboard.
+Now, instead of running `dx serve`, use `dx serve --web` to select the platform manually. Give your app a moment to build again and make sure that the "fullstack" feature is enabled in the dashboard.
 
 ![Fullstack Enabled](/assets/06_docs/serve_with_fullstack.png)
 
@@ -85,7 +85,7 @@ Instead, we recommend placing server-only code within modules configured for the
 {{#include ../docs-router/src/doc_examples/guide_backend.rs:server_client_split_fixed}}
 ```
 
-In addition to the "server" feature, Dioxus expects a client side rendering feature like "web" or "desktop". Some libraries like web-sys only work when running in the browser, so make sure to not run specific client code in your server functions or before your `launch`. You can place client only code under a config for a client target feature like "web".
+In addition to the "server" feature, Dioxus expects a client-side rendering feature like "web" or "desktop". Some libraries like web-sys only work when running in the browser, so make sure not to run client-specific code in your server functions or before your `launch`. You can place client-only code behind a `cfg` gate for a client target feature like "web".
 
 ```rust
 {{#include ../docs-router/src/doc_examples/guide_backend.rs:server_client_split_broken_client_broken}}

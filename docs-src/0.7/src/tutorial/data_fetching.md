@@ -7,7 +7,7 @@ Dioxus does not provide any built-in utilities for fetching data. Crates like [d
 First, we need to add two new dependencies to our app: [serde](https://crates.io/crates/serde) and [reqwest](https://crates.io/crates/reqwest).
 
 - Reqwest provides an HTTP client for fetching.
-- Serde will let us derive a JSON Deserializer to decode the response.
+- Serde lets us derive `Deserialize` to decode the JSON response.
 
 In a new terminal window, add these crates to your app with `cargo add`.
 
@@ -51,11 +51,11 @@ Dioxus automatically calls `dioxus::spawn` on asynchronous closures. You can als
 {{#include ../docs-router/src/doc_examples/guide_data_fetching.rs:spawn}}
 ```
 
-The futures passed to `dioxus::spawn` can not borrow data from outside the async block. Data that is `Copy` *can* be captured by async blocks, but all other data must be *moved*, usually by calling `.clone()`.
+The futures passed to `dioxus::spawn` cannot borrow data from outside the async block. Data that is `Copy` *can* be captured by async blocks, but all other data must be *moved*, usually by calling `.clone()`.
 
 ## Data Fetching with `use_resource`
 
-Eventually, using bare `async` calls might lead to race conditions and weird state bugs. For example, if the user clicks the *fetch* button too quickly, then two requests will be made in parallel. If the request is updating data somewhere else, the wrong request might finish early and causes a race condition.
+Eventually, using bare `async` calls might lead to race conditions and unexpected state bugs. For example, if the user clicks the *fetch* button too quickly, two requests will be made in parallel. If both requests update the same state, they may finish out of order and cause a race condition.
 
 In Dioxus, *Resources* are pieces of state whose value is dependent on the completion of some asynchronous work. The `use_resource` hook provides a `Resource` object with helpful methods to start, stop, pause, and modify the asynchronous state.
 

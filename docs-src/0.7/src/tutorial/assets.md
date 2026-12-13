@@ -4,7 +4,7 @@
 
 As mentioned earlier, Dioxus apps use HTML and CSS as the core markup and styling technology. Instead of re-inventing the wheel like Flutter and React-Native, we designed Dioxus to use HTML and CSS.
 
-CSS is by-far the most popular styling system and is extremely capable. For example, here's a screenshot of [ebou](https://github.com/terhechte/Ebou), a very beautiful Mastodon client built with Dioxus.
+CSS is by far the most popular styling system and is extremely capable. For example, here's a screenshot of [ebou](https://github.com/terhechte/Ebou), a very beautiful Mastodon client built with Dioxus.
 
 ![Ebou](/assets/06_docs/ebou-following.png)
 
@@ -34,7 +34,7 @@ We also need to load the asset into our app using the `document::Stylesheet` com
 
 Unlike Rust's `include_str!()` macro, the `asset!()` macro does not actually include the *contents* of the asset in our final executable. Instead, it generates a unique path so that the asset can be loaded at runtime. This is ideal for web apps where assets are loaded in parallel through different HTTP requests.
 
-> 📣 The `asset!()` macro generates a unique name that won't exactly match the input name. This helps prevents name collisions and improves caching.
+> 📣 The `asset!()` macro generates a unique name that won't exactly match the input name. This helps prevent name collisions and improves caching.
 
 ## Hot-Reloading
 

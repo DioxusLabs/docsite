@@ -1,6 +1,6 @@
 # Setting up Tooling
 
-Before we get started, make sure you've followed the [Getting Started](../getting_started/index.md) page on installing the required dependencies. We will be primarily developing *HotDog* as web application, but we still recommend setting up the relevant tooling for desktop and mobile development as well.
+Before we get started, make sure you've followed the [Getting Started](../getting_started/index.md) page on installing the required dependencies. We will be primarily developing *HotDog* as a web application, but we still recommend setting up the relevant tooling for desktop and mobile development as well.
 
 ## Checklist
 

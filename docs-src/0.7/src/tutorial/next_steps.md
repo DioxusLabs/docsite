@@ -10,7 +10,7 @@ We strongly recommend moving on to the [Essential Topics](../essentials/index.md
 
 The essentials section will guide you through key concepts in Dioxus:
 
-- [Building UIs with RSX](../essentials/ui/index.md) will teach you how to define html inside your Dioxus app with rsx.
+- [Building UIs with RSX](../essentials/ui/index.md) will teach you how to define HTML inside your Dioxus app with RSX.
 
 - [Managing State](../essentials/basics/index.md) guides you through how state works in Dioxus. It will teach you how to create state with `use_signal`, derive state with `use_memo`, and integrate state with asynchronous tasks with `use_resource`. Along the way, you will learn about how you can use reactivity to declaratively describe your UI.
 
@@ -29,7 +29,7 @@ Challenge yourself by adding new features to *HotDog*.
 
 ## FAQ
 
-You might be curious how particular features work in Dioxus. Let's try to address a few popular question:
+You might be curious how particular features work in Dioxus. Let's try to address a few popular questions:
 
 ### Is Dioxus Fast?
 
@@ -48,7 +48,7 @@ All-in-all, the productivity you gain by building once and deploying everywhere 
 - TailwindCSS: Yes, but it requires an additional step, see the [docs for more info](../guides/utilities/tailwind.md).
 - Native Widgets: Yes, but you might need to write this code yourself. The Rust ecosystem is young.
 - Shadcn-ui: Not yet, a radix-ui port to Dioxus is underway but we're not done yet.
-- Actix/Rocket: Yes, kind-of. In Dioxus, Server-Functions are built on axum, but you can use server-side-rendering with any framework.
+- Actix/Rocket: Yes, kind of. In Dioxus, server functions are built on axum, but you can use server-side rendering with any framework.
 - Static-site-generation: Yes! The docs are currently under construction, so stay tuned. 🏗️
 - Animations: Yes, you can use CSS animations, [dioxus-motion](https://github.com/wheregmis/dioxus-motion), or integrate with the system animation APIs.
 - Accessibility: Yes. Use semantic HTML and aria-tags for good screen-reader support.

@@ -4,13 +4,13 @@ Our HotDog app is coming together nicely! We implemented a very simple backend t
 
 In practice, you will likely want to store data in a proper database. Modern databases are *much* more powerful than a text file!
 
-If you already have a good understanding of databases, jump ahead to the [section where we integrate Sqlite with HotDog](#adding-database-operations-to-hotdog).
+If you already have a good understanding of databases, jump ahead to the [section where we integrate SQLite with HotDog](#adding-database-operations-to-hotdog).
 
 ## Choosing a Database
 
 In today's age of app development, there are *many* databases to choose from, each with their own strengths, weaknesses, and tradeoffs to consider. For apps with just a few users, it is fine to select a "simpler" database that's easier to manage. For apps with many users, you might want to consider more advanced databases with additional tooling to meet stricter requirements.
 
-Here is a (incomplete!) list of databases and a short summary of each:
+Here is an incomplete list of databases and a short summary of each:
 
 - [PostgreSQL](https://www.postgresql.org): Advanced database known for its powerful plugin system.
 - [MySQL](https://www.mysql.com): World's most popular open source database good for all apps.
@@ -39,9 +39,9 @@ In some cases, you might want a database that's specific to *just one app instan
 
 ## Adding Database operations to HotDog
 
-For *HotDog*, we're going to use Sqlite. *HotDog* is a very simple app and will only ever have one user: you!
+For *HotDog*, we're going to use SQLite. *HotDog* is a very simple app and will only ever have one user: you!
 
-To add sqlite functionality to *HotDog*, we'll pull in the `rusqlite` crate. Note that `rusqlite` is only meant to be compiled on the server, so we'll feature gate it behind the `"server"` feature in our Cargo.toml.
+To add SQLite functionality to *HotDog*, we'll pull in the `rusqlite` crate. Note that `rusqlite` is only meant to be compiled on the server, so we'll feature gate it behind the `"server"` feature in our Cargo.toml.
 
 ```toml
 [dependencies]
@@ -55,7 +55,7 @@ server = ["dioxus/server", "dep:rusqlite"] # <---- add dep:rusqlite
 
 To connect to our database, we're going to use the `rusqlite::Connection`. Rusqlite connections are not thread-safe and must exist once-per-thread, so we'll need to wrap it in a thread_local.
 
-When the connection is initialized, we'll run a SQL action to create the "dogs" table with our data.
+When the connection is initialized, we'll execute a SQL statement to create the "dogs" table.
 
 ```rust
 {{#include ../docs-router/src/doc_examples/guide_databases.rs:initialize_database}}
@@ -75,13 +75,13 @@ Once the app is launched, you should see a "hotdog.db" file in your crate's dire
 
 While there are many database providers, Rust support can be limited. Rust is still a new choice for web development. In this section we'll provide our own (biased!) opinions on what libraries we recommend for interacting with databases.
 
-It's also important to note that several libraries exist at a higher level abstraction than raw SQL. These are called an *Object Relationship Mapper (ORM)*. Rust ORM libraries map the SQL language into ordinary Rust functions. We generally recommend just sticking with SQL, but ORMs can make writing certain queries easier.
+It's also important to note that several libraries provide a higher-level abstraction over raw SQL. These are called *object-relational mappers (ORMs)*. Rust ORMs provide APIs for interacting with databases. We generally recommend sticking with SQL, but ORMs can make writing certain queries easier.
 
-- [Sqlx](https://github.com/launchbadge/sqlx): A straightforward yet large interface to Postgres, MySql, and Sqlite.
+- [SQLx](https://github.com/launchbadge/sqlx): A straightforward yet large interface to PostgreSQL, MySQL, and SQLite.
 - [SeaORM](https://github.com/SeaQL/sea-orm): An ORM built on top of Sqlx for deriving databases.
-- [rusqlite](https://github.com/rusqlite/rusqlite): An intuitive sqlite interface with no special ORM magic.
+- [rusqlite](https://github.com/rusqlite/rusqlite): An intuitive SQLite interface with no special ORM magic.
 - [rust-postgres](https://github.com/sfackler/rust-postgres): An interface to Postgres with an API similar to rusqlite.
-- [Turbosql](https://github.com/trevyn/turbosql): A *very* terse interface to Sqlite with automatic derives.
+- [Turbosql](https://github.com/trevyn/turbosql): A *very* terse interface to SQLite with automatic derives.
 
 We aren't including libraries like [Diesel](http://diesel.rs) in this list since it seems that the Rust ecosystem has evolved towards newer projects with 1st-class async support.
 
@@ -95,21 +95,21 @@ There are many libraries we haven't tested yet, but might be worth checking out:
 
 While there are just a handful of databases you might consider for your app, there are many *database providers*, each with their own strengths and weaknesses. We are not sponsored by any of these providers - this is just a list of providers we have seen in use by Rust apps.
 
-You *do not* need to use a database provider. Databases providers provide paid database hosting. It will cost you money to use these providers! Many have a free tier and some support "scale-to-zero" to help you save money on small apps. At any time, you are free to host and manage your own database.
+You *do not* need to use a database provider. These providers offer paid database hosting, though many have a free tier or support "scale-to-zero" to help you save money on small apps. You can also host and manage your own database.
 
-For popular relational databases:
+Popular database providers:
 
-- [GCP](https://cloud.google.com/products/databases): Provides AlloyDB (enterprise postgres), CloudSQL (MySql, Postgres), and more.
+- [GCP](https://cloud.google.com/products/databases): Provides AlloyDB (enterprise PostgreSQL), CloudSQL (MySQL, PostgreSQL), and more.
 - [AWS](https://aws.amazon.com/products/databases/): Provides RDS, Aurora, DynamoDB, and more.
 - [PlanetScale](https://planetscale.com): Reliable MySQL-compatible database with sharding designed for scale.
 - [Firebase](https://firebase.google.com): Google's comprehensive real-time database designed for rapid app development.
 - [Supabase](https://supabase.com): Hosted Postgres known for its great dashboard and tooling.
 - [Neon](https://neon.tech): Hosted Postgres that separates compute and storage for scale-to-zero apps.
 
-For Sqlite:
+For SQLite:
 
-- [LiteFS](https://fly.io/docs/litefs/): A distributed Sqlite sync engine designed to be used with Fly.io
-- [Turso](https://turso.tech): A "multi-tenant" sqlite provider that maintains one isolated database per user
+- [LiteFS](https://fly.io/docs/litefs/): A distributed SQLite sync engine designed to be used with Fly.io
+- [Turso](https://turso.tech): A "multi-tenant" SQLite provider that maintains one isolated database per user
 
 The "scale-to-zero" relational solutions:
 

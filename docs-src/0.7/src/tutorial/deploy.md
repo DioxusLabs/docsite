@@ -135,7 +135,7 @@ If we ever want to re-deploy our code, we can run `fly deploy`.
 
 ![Running fly deploy](/assets/06_docs/fly_deploy.mp4)
 
-We can also add a volume to our app to persist our Sqlite database by adding a `[mounts]` section to our Fly.toml:
+We can also add a volume to our app to persist our SQLite database by adding a `[mounts]` section to our Fly.toml:
 
 ```toml
 [mounts]

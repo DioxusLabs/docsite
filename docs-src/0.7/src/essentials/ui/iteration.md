@@ -60,7 +60,7 @@ DemoFrame {
 
 ## Keys are Required
 
-Each item in your list should have unique value that is stable across rerenders called a key. Keys are used to identify how items move between renders. Without keys, it is easy to accidentally lose or move state when you reorder items in a list. We can add keys to our list items by using the `key` attribute:
+Each item in your list should have a unique value that is stable across rerenders called a key. Keys are used to identify how items move between renders. Without keys, it is easy to accidentally lose or move state when you reorder items in a list. We can add keys to our list items by using the `key` attribute:
 
 ```rust, no_run
 {{#include ../docs-router/src/doc_examples/building_uis_with_rsx.rs:keyed_for_loop}}
@@ -153,7 +153,7 @@ fn Fragment(children: Element) -> Element {
 
 ## Borrowed State
 
-When rendering lists, you might want to borrow some of data contents into child components. The common Dioxus container, Signal, is not capable of providing references to child components.
+When rendering lists, you may want to borrow some of their data in child components. The common Dioxus container, Signal, is not capable of providing references to child components.
 
 ```rust
 let items = use_signal(|| vec![]);
@@ -197,4 +197,4 @@ fn Child(count: ReadSignal<i32>) -> Element {
 }
 ```
 
-For complex apps, we recommend using building a system around global context or using a Store.
+For complex apps, we recommend using [global context](../basics/context.md) or a Store.

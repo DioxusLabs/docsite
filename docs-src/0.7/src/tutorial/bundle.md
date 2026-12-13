@@ -106,7 +106,7 @@ dx bundle --desktop \
     --package-types "dmg"
 ```
 
-Note that not all package-types are compatible with each platform - eg. only `.exe` can be built when specifying `--desktop`.
+Note that not all package-types are compatible with each platform - eg. `.exe` can only be built when specifying `--desktop`.
 
 We should see the outputs in our terminal:
 
@@ -150,7 +150,7 @@ For a full list of options, see the [reference page on the `bundle` section](../
 
 Also added in Dioxus 0.6 is a JSON output mode for `dx`. This makes it possible to parse the output of the CLI using tools like [jq](https://jqlang.github.io/jq/) which provide stdin/stdout support for JSON parsing.
 
-This mode is not particular friendly to humans, but does contain more information than the standard trace output.
+This mode is not particularly human-readable, but does contain more information than the standard trace output.
 
 ```sh
 {"timestamp":"   9.927s","level":"INFO","message":"Bundled app successfully!","target":"dx::cli::bundle"}

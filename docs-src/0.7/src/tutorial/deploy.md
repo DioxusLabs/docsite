@@ -204,6 +204,6 @@ Our app isn't done yet, but this guide has become pretty long!
 There's so much extra to do:
 
 - Adding users, login, and auth.
-- Protecting our site from DDOS with tools Cloudflare.
+- Protecting our site from DDOS with tools like Cloudflare.
 - Adding more features
 - Marketing and sharing with friends!

@@ -34,7 +34,7 @@ Now instead of running `dx serve`, you need to run with a manual platform with `
 
 ## Server Functions: an inline RPC system
 
-Dioxus integrates with the [axum](https://crates.io/crates/axum) crate to provide a simple inline communication system for your apps. Server functions makes it easy to build your app's backend with just basic Rust functions. Server Functions are `async` functions annotated with the a procedural macro (like post/get).
+Dioxus integrates with the [axum](https://crates.io/crates/axum) crate to provide a simple inline communication system for your apps. Server functions make it easy to build your app's backend with just basic Rust functions. Server Functions are `async` functions annotated with a procedural macro (like post/get).
 
 A typical server function looks like this:
 

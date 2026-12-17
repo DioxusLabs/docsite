@@ -24,7 +24,7 @@ pub fn Footer() -> Element {
             vec![
                 ("docs.rs", "https://docs.rs/dioxus"),
                 ("crates.io", "https://crates.io/crates/dioxus"),
-                ("Guide", "/learn/0.6/guide"),
+                ("Guide", "/learn/0.7/guide"),
                 // ("Awesome", "/awesome"),
                 // ("Playground", "/playground"),
             ],
